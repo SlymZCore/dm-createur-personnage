@@ -76,6 +76,8 @@ function siblingOptions(state) {
 /** Tables à choix unique, dans l'ordre du livre. */
 export function lifeTables(state) {
   const r = regionOf(state), style = Object.entries(STYLE).map(([key, [label, options]]) => ({ key, label, options }));
+  const own = RACES[state.race]?.lifeTables;                   // parcours propre à une extension
+  if (own) return own(state, style);
   if (isWitcher(state)) return [...Object.entries(W).map(([key, [label, options]]) => ({ key, label, options })), ...style];
   return [
     { key: "family", label: "Famille", options: [FAMILY_OK, ...FAMILY[r]] },
@@ -226,10 +228,10 @@ function rollOutcome(risk, rng) {
 }
 
 /** Nombre de décennies à jouer : 1 par tranche de 10 ans, à partir de 30 ans pour un sorceleur. */
-export const decadeCount = state => Math.max(0, Math.min(30, Math.floor((Number(state.age) || 0) / 10) - (isWitcher(state) ? 2 : 0)));
+export const decadeCount = state => RACES[state.race]?.lifeEvents?.(state) ?? Math.max(0, Math.min(30, Math.floor((Number(state.age) || 0) / 10) - (isWitcher(state) ? 2 : 0)));
 
 export function rollDecade(state, i, rng = Math.random) {
-  const w = isWitcher(state), decade = (i + (w ? 3 : 1)) * 10, risk = state.life.sel.risk ?? 1;
+  const w = isWitcher(state), decade = RACES[state.race]?.eventAge?.(state, i) ?? (i + (w ? 3 : 1)) * 10, risk = state.life.sel.risk ?? 1;
   state.life.events[i] = w
     ? { decade, main: makeEvent(state, rollOutcome(risk, rng), rng), danger: makeEvent(state, rollDanger(risk, rng), rng) }
     : { decade, main: makeEvent(state, rollGeneralCode(rng), rng) };

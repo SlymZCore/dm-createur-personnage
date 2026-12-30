@@ -1,10 +1,11 @@
 /* Recherche des races, professions, armes, sorts… déjà présents dans le monde
  * et ses compendiums. Rien n'est modifié : on ne fait que copier. */
 import { MODULE_ID, SYSTEM_ID, RACES, PROFESSIONS, SKILLS } from "./data.mjs";
+import { loadExtensions } from "./extensions.mjs";
 
 const norm = s => String(s ?? "").toLowerCase().replace(/[’`]/g, "'").trim();
 const FIELDS = ["name", "type", "img", "system.spellForm", "system.spellType", "system.school", "system.tier", "system.danger", "system.kind", "system.type", "system.level", "system.availability",
-  "system.definingSkill", "system.professionSkills", "system.skillChoices", "system.vigor"];
+  "system.definingSkill", "system.professionSkills", "system.skillChoices", "system.vigor", "system.class"];
 const get = (o, p) => foundry.utils.getProperty(o, p);
 
 export class Library {
@@ -12,7 +13,7 @@ export class Library {
   bundled = [];
 
   async load() {
-    this.bundled = await (await fetch(foundry.utils.getRoute(`modules/${MODULE_ID}/data/items.json`))).json();
+    this.bundled = [...await (await fetch(foundry.utils.getRoute(`modules/${MODULE_ID}/data/items.json`))).json(), ...await loadExtensions()];
     this.entries = game.items.map(i => this.#entry(i, i.uuid, i.toObject()));
     for (const pack of game.packs) {
       if (pack.documentName !== "Item" || !pack.visible) continue;
@@ -29,7 +30,7 @@ export class Library {
   /** Races et professions propres au monde : proposées, jamais tirées au hasard. */
   #registerCustom() {
     for (const store of [RACES, PROFESSIONS]) for (const k of Object.keys(store)) if (k.startsWith("x:")) delete store[k];
-    const defs = new Set([...this.bundled.map(i => norm(i.system?.definingSkill?.skillName)), ""]), seen = new Set();
+    const defs = new Set([...this.bundled.map(i => norm(i.system?.definingSkill?.skillName)), ...Object.values(PROFESSIONS).map(p => norm(p.def)), ""]), seen = new Set();
     for (const e of this.entries) {
       if (e.type !== "profession") continue;
       const def = e.system.definingSkill, name = norm(def?.skillName);
@@ -77,7 +78,7 @@ export class Library {
     const seen = new Set();
     return this.entries.filter(e => {
       const s = e.system;
-      const ok = req.kind === "spell" ? e.type === "spell" && s.spellForm === req.form && s.spellType === req.tier && (!req.schools || req.schools.includes(s.school))
+      const ok = req.class ? e.type === "spell" && s.class === req.class : req.kind === "spell" ? e.type === "spell" && s.spellForm === req.form && s.spellType === req.tier && (!req.schools || req.schools.includes(s.school))
         : req.kind === "ritual" ? e.type === "ritual" && s.tier === req.tier
         : req.kind === "hex" ? e.type === "hex" && s.danger === req.tier
         : e.type === "diagrams" && s.kind === "formula" && s.type === req.type && s.availability === "witcher";

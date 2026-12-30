@@ -23,6 +23,7 @@ export function effectTarget(e, map) {
 
 export function socialStanding(state) {
   const race = RACES[state.race], prof = PROFESSIONS[state.profession];
+  if (race?.socialText) return race.socialText;
   if (state.profession === "sorciere") return "Tolérée dans les campagnes, haïe et crainte en ville et partout où l’on hait la magie";
   const list = state.profession === "mage" ? MAGE_SOCIAL : race?.social;
   if (!list) return "";
@@ -100,7 +101,7 @@ export async function buildActor(state, { raceItem, professionItem, find, magicI
     for (const g of life.gear) items.push(plain(g, 1, "<p>Souvenir du parcours de vie.</p>"));
     for (const entry of life.finds) items.push(...await gearItems(entry, find));
   }
-  items.push(...magicItems, ...diagramItems);
+  items.push(...magicItems, ...diagramItems, ...(prof.items?.(state) ?? []));
 
   const lifeEvents = {};
   for (const ev of on ? life.events : []) {

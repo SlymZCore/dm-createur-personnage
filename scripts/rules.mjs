@@ -22,6 +22,7 @@ export function compatible(raceId, profId) {
   const race = RACES[raceId], prof = PROFESSIONS[profId];
   if (!race || !prof) return true;
   if (!!race.witcher !== !!prof.witcher) return false;     // la race et la profession vont ensemble
+  if ((race.bond ?? null) !== (prof.bond ?? null)) return false;   // idem pour une extension
   if (prof.magicUser && !race.magic) return false;         // magie : humains et elfes seulement
   return true;
 }
@@ -29,6 +30,9 @@ export const allowedRaces = (profId, { supplements = true } = {}) =>
   Object.keys(RACES).filter(r => (supplements || !RACES[r].supplement) && compatible(r, profId));
 export const allowedProfessions = (raceId, { supplements = true } = {}) =>
   Object.keys(PROFESSIONS).filter(p => (supplements || !PROFESSIONS[p].supplement) && compatible(raceId, p));
+/** Profession (ou race) qui va obligatoirement avec celle-ci. */
+export const boundProfession = raceId => { const r = RACES[raceId]; return r?.witcher ? "sorceleur" : r?.bond ? Object.keys(PROFESSIONS).find(p => PROFESSIONS[p].bond === r.bond) ?? null : null; };
+export const boundRace = profId => { const p = PROFESSIONS[profId]; return p?.witcher ? "sorceleur" : p?.bond ? Object.keys(RACES).find(r => RACES[r].bond === p.bond) ?? null : null; };
 export const allowedHomelands = raceId => HOMELANDS.filter(h => !h.races || h.races.includes(raceId));
 
 /** Tirage de l'origine selon la p. 25. */
@@ -39,6 +43,13 @@ export function rollHomeland(raceId, rng = Math.random) {
   if (d(10, rng) % 2) return pick(human.filter(h => h.region === "nord"), rng).id;
   if (d(10, rng) <= 3) return "coeur";
   return pick(human.filter(h => h.region === "nilfgaard" && h.id !== "coeur"), rng).id;
+}
+
+/** Demandes de magie, nombre compris. Une extension peut le faire dépendre des rangs ou des choix déjà faits. */
+export function magicReqs(state, candidates = () => []) {
+  const reqs = PROFESSIONS[state.profession]?.magic ?? [];
+  const nameOf = uuid => { for (const r of reqs) { const e = candidates(r).find(x => x.uuid === uuid); if (e) return e.name; } return null; };
+  return reqs.map(r => ({ ...r, n: typeof r.n === "function" ? r.n(state, nameOf) : r.n }));
 }
 
 /* ── Méthodes ────────────────────────────────────────────────────────── */
@@ -259,9 +270,9 @@ export function checkChoices(state) {
 /** Caractéristiques dérivées (p. 47-48), arrondies à l'inférieur. */
 export function derived(state) {
   const f = k => finalStat(state, k), bw = Math.floor((f("body") + f("will")) / 2), prof = PROFESSIONS[state.profession];
-  const life = state.life?.on ? state.life.effects ?? [] : [], sum = t => life.filter(e => e.target === t).reduce((s, e) => s + e.value, 0);
+  const extra = prof?.derived?.(state) ?? {}, life = state.life?.on ? state.life.effects ?? [] : [], sum = t => life.filter(e => e.target === t).reduce((s, e) => s + e.value, 0);
   return {
-    "PS": bw * 5 + sum("hp"), "END": bw * 5 + sum("sta"), "RÉC": bw, "ÉTOU": Math.max(1, Math.min(10, bw)), "Vigueur": Math.max(0, (prof?.vigor ?? 0) + sum("vigor")),
+    "PS": bw * 5 + sum("hp") + (extra.hp ?? 0), "END": bw * 5 + sum("sta") + (extra.sta ?? 0), "RÉC": bw, "ÉTOU": Math.max(1, Math.min(10, bw)), "Vigueur": Math.max(0, (prof?.vigor ?? 0) + sum("vigor")),
     "ENC": f("body") * 10 + (state.race === "nain" ? 25 : 0), "COU": f("spd") * 3, "SAUT": Math.floor(f("spd") * 3 / 5)
   };
 }

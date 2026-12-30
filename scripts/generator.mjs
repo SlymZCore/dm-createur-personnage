@@ -1,7 +1,7 @@
 /* État de l'assistant et tirages. Tout ce qui est déjà choisi est conservé :
  * chaque fonction `ensure…` ne complète que ce qui manque. */
 import { STATS, RACES, PROFESSIONS, HOMELANDS, NAMES, STAT_CAP, SKILL_CAP } from "./data.mjs";
-import { DEF, allowedRaces, allowedProfessions, allowedHomelands, autoChoices, autoPickup, autoProfession, autoStats, checkChoices, checkSkills, checkStats, compatible, d, keyStats, methodStats, packageSkills, pick, pickupPoints, rollHomeland, rollStats, sample, skillCost, skillMethod, spent, statMethod, statTotal, statWeights } from "./rules.mjs";
+import { DEF, allowedRaces, allowedProfessions, allowedHomelands, autoChoices, autoPickup, autoProfession, autoStats, boundProfession, boundRace, checkChoices, checkSkills, checkStats, compatible, d, keyStats, magicReqs, methodStats, packageSkills, pick, pickupPoints, rollHomeland, rollStats, sample, skillCost, skillMethod, spent, statMethod, statTotal, statWeights } from "./rules.mjs";
 import { completeLife, refreshLife } from "./lifepath.mjs";
 
 export const newState = () => ({
@@ -15,20 +15,21 @@ const official = keys => keys.filter(k => !k.startsWith("x:"));
 
 /* ── Changements de choix : on ne garde que ce qui reste valable ─────── */
 export function setRace(state, id) {
-  const witcherChanged = !!RACES[state.race]?.witcher !== !!RACES[id]?.witcher;
+  const witcherChanged = !!RACES[state.race]?.witcher !== !!RACES[id]?.witcher, before = RACES[state.race]?.lifeTables ?? null;
   state.race = id;
   if (state.profession && !compatible(id, state.profession)) setProfession(state, null);
-  if (RACES[id]?.witcher && !state.profession) setProfession(state, "sorceleur");
+  if (!state.profession && boundProfession(id)) setProfession(state, boundProfession(id));
   if (state.homeland && !allowedHomelands(id).some(h => h.id === state.homeland)) state.homeland = null;
   const [lo, hi] = RACES[id].age;
   if (state.age != null && (witcherChanged || state.age > 300)) state.age = Math.min(hi, Math.max(lo, state.age));
-  if (witcherChanged) { state.life.sel = {}; state.life.events = []; }
+  if (witcherChanged || before !== (RACES[id]?.lifeTables ?? null)) { state.life.sel = {}; state.life.events = []; }
   if (state.life.on) completeLife(state); else refreshLife(state);
 }
 export function setProfession(state, id) {
   if (state.profession === id) return;
   Object.assign(state, { profession: id, choices: PROFESSIONS[id]?.choices.map(() => []) ?? [], ranks: {}, pickup: {}, gear: [], magic: [], coin: null });
-  if (PROFESSIONS[id]?.witcher && !RACES[state.race]?.witcher) setRace(state, "sorceleur");
+  const race = boundRace(id);
+  if (race && state.race !== race) setRace(state, race);
   refreshLife(state);
 }
 export function setHomeland(state, id) { state.homeland = id; if (state.life.on) completeLife(state); }
@@ -105,8 +106,8 @@ export function fillGear(state, rng = Math.random) {
   state.gear.push(...sample(free, prof.pick - state.gear.length, rng));
 }
 export function fillMagic(state, candidates, rng = Math.random) {
-  const reqs = PROFESSIONS[state.profession].magic ?? [];
-  reqs.forEach((req, i) => {
+  (PROFESSIONS[state.profession].magic ?? []).forEach((_, i) => {
+    const req = magicReqs(state, candidates)[i];         // recalculé : un choix peut en ouvrir un autre
     const pool = candidates(req), have = (state.magic[i] ?? []).filter(id => pool.some(e => e.uuid === id));
     const free = pool.filter(e => !have.includes(e.uuid)).map(e => e.uuid);
     state.magic[i] = [...have, ...(req.all ? free : sample(free, req.n - have.length, rng))].slice(0, req.n);

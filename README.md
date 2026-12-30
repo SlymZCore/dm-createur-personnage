@@ -32,6 +32,9 @@ https://github.com/SlymZCore/dm-createur-personnage/releases/latest/download/mod
 - Les armes, armures, sorts et formules sont copiés depuis les objets du monde ou ses compendiums. Ce qui manque devient un objet simple.
 - Certains effets sont décrits sans être automatisés (malédictions, dépendances, faveurs, immunité au charme…).
 
+## Extensions
+Un autre module peut ajouter sa race et sa profession, avec leurs tables. Il déclare `"flags": { "dm-createur-personnage": { "extension": "scripts/mon-extension.mjs" } }` et exporte `register({ RACES, PROFESSIONS })`. Voir `scripts/extensions.mjs`. « Death March - Vampire supérieur » s'en sert.
+
 ## Réglages (MJ)
 - Contenu des suppléments : Halfelin, Noble, Druide, Sorcière (création maison).
 - Compétences difficiles à 2 points par rang.

@@ -1,5 +1,5 @@
 import { MODULE_ID, STATS, STAT_LABELS, STAT_LEVELS, STAT_METHODS, SKILL_METHODS, SKILLS, RACES, PROFESSIONS, HOMELANDS, REGION_LABELS, GENDERS, SKILL_CAP, STAT_CAP, TERRITORIES } from "./data.mjs";
-import { DEF, allowedHomelands, checkChoices, checkSkills, checkStats, compatible, derived, finalStat, homeLanguage, methodStats, packageSkills, pickupPoints, rollHomeland, rollStats, skillCost, skillMethod, spent, statMethod, statMods, statTotal, autoChoices, autoStats } from "./rules.mjs";
+import { DEF, allowedHomelands, checkChoices, checkSkills, checkStats, compatible, derived, finalStat, homeLanguage, magicReqs, methodStats, packageSkills, pickupPoints, rollHomeland, rollStats, skillCost, skillMethod, spent, statMethod, statMods, statTotal, autoChoices, autoStats } from "./rules.mjs";
 import { completeLife, DANGER_CHOICES, decadeCount, definingBonus, EVENT_CHOICES, lifeTables, makeEvent, refreshLife, rollDecade, rollRow, skillBonus, WITCHER_CHOICES } from "./lifepath.mjs";
 import * as G from "./generator.mjs";
 import { buildActor } from "./builder.mjs";
@@ -70,6 +70,7 @@ export class CharacterCreator extends ApplicationV2 {
     if (!s.name.trim()) add("identity", ["Donne un nom au personnage."]);
     if (s.statMethod) add("stats", checkStats(s));
     if (s.skillMethod && s.profession) add("skills", checkSkills(s, this.doubled));
+    if (s.profession) magicReqs(s, req => this.#library.candidates(req)).forEach((r, i) => { const extra = (s.magic[i]?.length ?? 0) - r.n; if (extra > 0) add("gear", [`${r.label} : ${extra} en trop.`]); });
     return out;
   }
   #ready(step) {
@@ -166,7 +167,7 @@ export class CharacterCreator extends ApplicationV2 {
     const s = this.pc, sup = this.opts.supplements, prof = PROFESSIONS[s.profession];
     const card = ([id, p]) => {
       const ok = !s.race || compatible(s.race, id), keys = Object.entries(p.stats).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => STAT_LABELS[k][0]).join(", ");
-      return `<button type="button" class="dmc-card dmc-prof ${s.profession === id ? "is-on" : ""}" data-action="profession" data-id="${esc(id)}" aria-pressed="${s.profession === id}" ${ok ? "" : `disabled data-tooltip="${p.witcher ? "Réservé à la race sorceleur" : RACES[s.race].witcher ? "Un sorceleur exerce la profession de sorceleur" : "Réservé aux humains et aux elfes"}"`}>
+      return `<button type="button" class="dmc-card dmc-prof ${s.profession === id ? "is-on" : ""}" data-action="profession" data-id="${esc(id)}" aria-pressed="${s.profession === id}" ${ok ? "" : `disabled data-tooltip="${p.witcher ? "Réservé à la race sorceleur" : p.bond ? `Réservé à la race ${esc(p.bondName ?? p.name).toLowerCase()}` : RACES[s.race].witcher || RACES[s.race].bond ? "Cette race va avec sa propre profession" : "Réservé aux humains et aux elfes"}"`}>
         <img src="${esc(p.img)}" alt=""><span class="dmc-card-body"><strong>${esc(p.name)}</strong><span class="dmc-perk">${esc(p.def)}</span><span class="dmc-perk">${keys}${p.vigor ? ` · Vigueur ${p.vigor}` : ""}</span></span></button>`;
     };
     const all = Object.entries(PROFESSIONS), main = all.filter(([, p]) => !p.custom && (sup || !p.supplement)), own = all.filter(([, p]) => p.custom);
@@ -212,7 +213,7 @@ export class CharacterCreator extends ApplicationV2 {
     if (life.money) fx.push(`+${life.money} couronnes`); if (life.debt) fx.push(`dette de ${life.debt} couronnes`); for (const r of life.rep) fx.push(`${esc(r.name)} : +${r.value} Réputation`);
     return `${this.#head("Parcours de vie", "", `<button type="button" data-action="lifeRoll"><i class="fa-solid fa-dice" inert></i> Relancer tout</button><button type="button" data-action="lifeOff">Passer</button>`)}
       ${fx.length ? `<p class="dmc-note"><strong>Conséquences :</strong> ${fx.join(" ; ")}.</p>` : ""}
-      <div class="dmc-life"><section><h3>Origines et caractère</h3>${rows}</section><section><h3>${decadeCount(s)} décennie${decadeCount(s) > 1 ? "s" : ""}</h3><ol class="dmc-events">${events || "<li>Trop jeune pour avoir vécu un événement marquant.</li>"}</ol></section></div>`;
+      <div class="dmc-life"><section><h3>Origines et caractère</h3>${rows}</section><section><h3>${decadeCount(s)} ${RACES[s.race].lifeEvents ? "événement" : "décennie"}${decadeCount(s) > 1 ? "s" : ""}</h3><ol class="dmc-events">${events || "<li>Trop jeune pour avoir vécu un événement marquant.</li>"}</ol></section></div>`;
   }
 
   /* 6. Caractéristiques */
@@ -261,7 +262,8 @@ export class CharacterCreator extends ApplicationV2 {
   _gear() {
     const s = this.pc, prof = PROFESSIONS[s.profession], full = s.gear.length >= prof.pick;
     const gear = prof.gear.map((g, i) => { const on = s.gear.includes(i); return `<button type="button" class="dmc-chip ${on ? "is-on" : ""}" data-action="gear" data-i="${i}" data-key="gear-${i}" aria-pressed="${on}" ${!on && full ? "disabled" : ""}>${esc(g.label)}${g.qty > 1 ? ` ×${g.qty}` : ""}</button>`; }).join("");
-    const magic = (prof.magic ?? []).map((req, i) => {
+    const magic = magicReqs(s, req => this.#library.candidates(req)).map((req, i) => {
+      if (!req.n && !s.magic[i]?.length) return "";
       const pool = this.#library.candidates(req), have = s.magic[i] ?? [], n = Math.min(req.n, pool.length);
       return `<section class="dmc-magic"><h3>${esc(req.label)} : ${have.length} sur ${req.n}${pool.length > n ? die("randomMagic", `Tirer : ${req.label}`, `data-i="${i}"`) : ""}</h3>${pool.length ? `<div class="dmc-chips">${pool.map(e => { const on = have.includes(e.uuid); return `<button type="button" class="dmc-chip ${on ? "is-on" : ""}" data-action="magic" data-i="${i}" data-id="${esc(e.uuid)}" data-key="mg-${esc(e.uuid)}" aria-pressed="${on}" ${!on && have.length >= req.n ? "disabled" : ""}>${esc(e.name)}</button>`; }).join("")}</div>` : `<p class="dmc-note">Aucun objet de ce type dans ce monde ni ses compendiums : à ajouter à la main sur la fiche.</p>`}</section>`;
     }).join("");
@@ -338,7 +340,7 @@ export class CharacterCreator extends ApplicationV2 {
   static #regenerate() { return this.#generate(true); }
 
   static #race(_e, t) { G.setRace(this.pc, t.dataset.id); this.render(); }
-  static #randomRace() { this.pc.race = this.pc.race ?? null; const p = this.pc.profession; G.setRace(this.pc, G.randomRace(p && !PROFESSIONS[p].witcher ? this.pc : { profession: null }, this.opts)); this.render(); }
+  static #randomRace() { this.pc.race = this.pc.race ?? null; const p = this.pc.profession; G.setRace(this.pc, G.randomRace(p && !PROFESSIONS[p].witcher && !PROFESSIONS[p].bond ? this.pc : { profession: null }, this.opts)); this.render(); }
   static #profession(_e, t) { G.setProfession(this.pc, t.dataset.id); this.render(); }
   static #randomProfession() { G.setProfession(this.pc, G.randomProfession(this.pc, this.opts)); this.render(); }
   static #choice(_e, t) {

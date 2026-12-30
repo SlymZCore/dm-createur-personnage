@@ -77,7 +77,7 @@ function addButton(_app, element) {
 Hooks.once("init", () => {
   if (game.system.id !== SYSTEM_ID) return;
   const setting = (key, name, hint, value) => game.settings.register(MODULE_ID, key, { name, hint, scope: "world", config: true, type: Boolean, default: value, onChange: () => ui.actors?.render() });
-  setting("supplements", "Contenu des suppléments", "Ajoute l’Halfelin, le Noble, le Druide et la Sorcière (création maison) aux choix et aux tirages.", true);
+  setting("supplements", "Contenu des suppléments", "Ajoute l’Halfelin, le Noble, le Druide et la Sorcière (création maison), ainsi que les races et professions d’autres modules, aux choix et aux tirages.", true);
   setting("difficultDouble", "Compétences difficiles à 2 points par rang", "Règle du livre, p. 49. Désactive-la si ta table les compte à 1 point à la création.", true);
   setting("playersCreate", "Les joueurs peuvent créer leur personnage", "Même sans la permission de créer des acteurs. Un MJ doit être connecté.", true);
   game.modules.get(MODULE_ID).api = { open, createActor };
