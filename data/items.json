@@ -1,0 +1,2607 @@
+[
+ {
+  "name": "Humain",
+  "type": "race",
+  "img": "systems/witcher-ttrpg-death-march/assets/races/human.png",
+  "system": {
+   "qualities": {
+    "box1": {
+     "name": "Digne de confiance (Trustworthy)",
+     "description": "<p>+1 aux jets de Charisme, Séduction et Persuasion contre d’autres humains. Activer l’effet contextuel pour ces interactions seulement.</p>"
+    },
+    "box2": {
+     "name": "Ingéniosité (Ingenuity)",
+     "description": "<p>+1 permanent en Déduction.</p>"
+    },
+    "box3": {
+     "name": "Obstination (Blindly Stubborn)",
+     "description": "<p>Trois fois par séance, relancer un jet raté de Résistance à la coercition ou de Courage et retenir le meilleur résultat. Impossible de relancer de nouveau le même échec.</p>"
+    },
+    "box4": {
+     "name": "",
+     "description": ""
+    }
+   },
+   "description": "<p>Race jouable — Livre de base, p. 24. Nord, Nilfgaard, Skellige : égal ; Dol Blathanna : haï ; Mahakam : toléré.</p><p>Statut social (p.21) : égal, aucun modificateur ; toléré, −1 en Séduction, Charisme, Persuasion, Commandement ; haï, −2 aux mêmes compétences ; craint, +1 Intimidation et −1 Charisme. S’applique selon les interlocuteurs, pas aux proches ni normalement aux membres de la même race. Les effets sociaux conditionnels sont désactivés par défaut ; activer ceux utiles à la scène, puis les désactiver.</p>"
+  },
+  "effects": [
+   {
+    "name": "Ingéniosité",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.int.deduction.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Digne de confiance — contre humains",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>Conditionnel : uniquement contre des humains.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Humain — Toléré (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Humain — Haï (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Humain — Craint (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.will.intimidation.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "race:Humain"
+   }
+  }
+ },
+ {
+  "name": "Elfe",
+  "type": "race",
+  "img": "systems/witcher-ttrpg-death-march/assets/races/elf.png",
+  "system": {
+   "qualities": {
+    "box1": {
+     "name": "Artiste (Artistic)",
+     "description": "<p>+1 permanent en Beaux-Arts.</p>"
+    },
+    "box2": {
+     "name": "Tireur d’élite (Marksman)",
+     "description": "<p>+2 permanent en Archerie ; peut sortir et bander un arc sans dépenser une action.</p>"
+    },
+    "box3": {
+     "name": "Affinité naturelle (Natural Attunement)",
+     "description": "<p>Les animaux restent amicaux sauf provocation. Trouve automatiquement toute substance végétale commune ou plus répandue si elle pousse naturellement dans le terrain.</p>"
+    },
+    "box4": {
+     "name": "",
+     "description": ""
+    }
+   },
+   "description": "<p>Race jouable — Livre de base, p. 23. Nord : haï ; Nilfgaard, Skellige, Dol Blathanna, Mahakam : égal.</p><p>Statut social (p.21) : égal, aucun modificateur ; toléré, −1 en Séduction, Charisme, Persuasion, Commandement ; haï, −2 aux mêmes compétences ; craint, +1 Intimidation et −1 Charisme. S’applique selon les interlocuteurs, pas aux proches ni normalement aux membres de la même race. Les effets sociaux conditionnels sont désactivés par défaut ; activer ceux utiles à la scène, puis les désactiver.</p>"
+  },
+  "effects": [
+   {
+    "name": "Artiste",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.finearts.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Tireur d’élite",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.dex.archery.modifier",
+        "op": "add",
+        "value": "2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Elfe — Toléré (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Elfe — Haï (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Elfe — Craint (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.will.intimidation.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "race:Elfe"
+   }
+  }
+ },
+ {
+  "name": "Nain",
+  "type": "race",
+  "img": "systems/witcher-ttrpg-death-march/assets/races/dwarf.png",
+  "system": {
+   "qualities": {
+    "box1": {
+     "name": "Robuste (Tough)",
+     "description": "<p>Protection naturelle de 2 sur le corps, non dégradable par les attaques ou l’ablation.</p>"
+    },
+    "box2": {
+     "name": "Fort (Strong)",
+     "description": "<p>+1 en Physique, +25 en Encombrement maximal (ENC).</p>"
+    },
+    "box3": {
+     "name": "Œil d’artisan (Crafter’s Eye)",
+     "description": "<p>+1 permanent en Commerce.</p>"
+    },
+    "box4": {
+     "name": "",
+     "description": ""
+    }
+   },
+   "description": "<p>Race jouable — Livre de base, p. 23. Nord : toléré ; Nilfgaard, Skellige, Dol Blathanna, Mahakam : égal.</p><p>Statut social (p.21) : égal, aucun modificateur ; toléré, −1 en Séduction, Charisme, Persuasion, Commandement ; haï, −2 aux mêmes compétences ; craint, +1 Intimidation et −1 Charisme. S’applique selon les interlocuteurs, pas aux proches ni normalement aux membres de la même race. Les effets sociaux conditionnels sont désactivés par défaut ; activer ceux utiles à la scène, puis les désactiver.</p>",
+   "naturalArmorSP": 2,
+   "noMagicProfession": true
+  },
+  "effects": [
+   {
+    "name": "Fort",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.body.physique.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.derivedStats.enc",
+        "op": "add",
+        "value": "25",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Œil d’artisan",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.int.business.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Nain — Toléré (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Nain — Haï (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Nain — Craint (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.will.intimidation.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "race:Nain"
+   }
+  }
+ },
+ {
+  "name": "Sorceleur",
+  "type": "race",
+  "img": "systems/witcher-ttrpg-death-march/assets/races/witcher.png",
+  "system": {
+   "qualities": {
+    "box1": {
+     "name": "Sens aiguisés (Enhanced Senses)",
+     "description": "<p>Ignore les pénalités de faible luminosité ; +1 en Vigilance ; peut suivre une piste à l’odorat.</p>"
+    },
+    "box2": {
+     "name": "Mutation résistante (Resilient Mutation)",
+     "description": "<p>Immunité aux maladies ; peut utiliser les mutagènes. Les maladies et l’autorisation des mutagènes sont à arbitrer si le système ne les gère pas.</p>"
+    },
+    "box3": {
+     "name": "Émotions émoussées (Dulled Emotions)",
+     "description": "<p>Pas de jet de Courage contre l’Intimidation ; EMP −4, minimum 1, maximum naturel 6.</p>"
+    },
+    "box4": {
+     "name": "Réflexes fulgurants (Lightning Reflexes)",
+     "description": "<p>REF +1 et DEX +1 permanents, peuvent dépasser 10.</p>"
+    }
+   },
+   "description": "<p>Race jouable — Livre de base, p. 22. Nord et Nilfgaard : haï et craint ; Skellige, Dol Blathanna, Mahakam : toléré.</p><p>Statut social (p.21) : égal, aucun modificateur ; toléré, −1 en Séduction, Charisme, Persuasion, Commandement ; haï, −2 aux mêmes compétences ; craint, +1 Intimidation et −1 Charisme. S’applique selon les interlocuteurs, pas aux proches ni normalement aux membres de la même race. Les effets sociaux conditionnels sont désactivés par défaut ; activer ceux utiles à la scène, puis les désactiver.</p><p>Choisir également la profession Sorceleur ; règles de création propres aux sorceleurs, p. 236–246.</p>",
+   "nightVision": "night"
+  },
+  "effects": [
+   {
+    "name": "Sens aiguisés",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.int.awareness.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Émotions émoussées",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.stats.emp.modifier",
+        "op": "add",
+        "value": "-4",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Réflexes fulgurants",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.stats.ref.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.stats.dex.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Sorceleur — Toléré (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Sorceleur — Haï (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Sorceleur — Craint (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.will.intimidation.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "race:Sorceleur"
+   }
+  }
+ },
+ {
+  "name": "Barde",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/bard.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Busking",
+    "stat": "emp",
+    "definition": "<p>Une heure de spectacle en ville : le total du jet est la somme gagnée en couronnes. Un total négatif ne rapporte rien et donne −2 en Charisme sur place jusqu’au lendemain.</p><p><em>Livre de base, p. 62.</em></p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "The Charmer",
+    "skill1": {
+     "skillName": "Return Act",
+     "stat": "emp",
+     "definition": "<p>Avant Busking, SD fixé par le MJ. Réussite : le public te connaît déjà, gains doublés et +2 en Charisme dans ce lieu.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Raise A Crowd",
+     "stat": "emp",
+     "definition": "<p>Un round complet, contre Résistance à la contrainte, à 20 m : les spectateurs captivés ne font plus rien d’autre, jusqu’à ce qu’ils battent ton jet ou soient attaqués. Ennemis et créatures non conscientes : +10 pour résister.</p><p>Dans un lieu bondé : SD 15. Traverser la foule : Physique ou Athlétisme SD 15.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Good Friend",
+     "stat": "emp",
+     "definition": "<p>Une fois par séance : un vieil ami te rend un service raisonnable, gratuit la première fois seulement. Le total du jet s’y dépense.</p><p>Lieu : hameau 3, bourg 4, cité 5, capitale 10. Métier : roturier 3, aubergiste 5, artisan 6, garde 8, noble 10. Influence : faible 2, moyenne 5, forte 10.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Informant",
+    "skill1": {
+     "skillName": "Fade",
+     "stat": "int",
+     "definition": "<p>Contre la Vigilance de chaque observateur : passe inaperçu même sans cachette. Impossible en tenue voyante.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Spread the Word",
+     "stat": "int",
+     "definition": "<p>Après une Tromperie réussie, contre Résistance à la contrainte : la victime répand ton mensonge autour d’elle. +2 en Tromperie pour le resservir à d’autres.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Acclimatize",
+     "stat": "int",
+     "definition": "<p>Passe pour un habitant : +2 en Charisme et Persuasion avec les gens du lieu, et plus de tracas d’étranger.</p><p>SD : hameau 25, bourg 20, cité 15, capitale 10.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Manipulator",
+    "skill1": {
+     "skillName": "Poison The Well",
+     "stat": "emp",
+     "definition": "<p>Contre EMP × 3, quand la cible cherche à influencer quelqu’un : −1 par point de marge à son jet de Séduction, Persuasion, Commandement, Intimidation ou Charisme.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Needling",
+     "stat": "emp",
+     "definition": "<p>Contre Résistance à la contrainte : provoque la cible, qui t’attaque. Elle subit en attaque et en défense un malus égal à la moitié du niveau, pendant autant de rounds que le niveau.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Et Tu Brute",
+     "stat": "emp",
+     "definition": "<p>Contre VOL × 3 : la cible se méfie d’un de ses alliés pendant autant de jours que le niveau, ou jusqu’à battre ton jet avec Résistance à la contrainte.</p><p><em>Livre de base, p. 62.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "vigor": 0,
+   "canUseFoci": false,
+   "professionSkills": [
+    "charisma",
+    "deceit",
+    "performance",
+    "perception",
+    "persuasion",
+    "streetwise",
+    "finearts",
+    "seduction",
+    "socialetq"
+   ],
+   "skillChoices": [
+    {
+     "choose": 1,
+     "options": [
+      "commonspeech",
+      "eldersp",
+      "dwarven",
+      "nilfgaardian",
+      "elderspskellige"
+     ]
+    }
+   ],
+   "description": "<p>Barde (Bard) — Livre de base, p. 38 et 62.</p><p>Vigueur initiale : 0. Magie de départ : Aucune</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p>"
+  },
+  "effects": [],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Barde"
+   }
+  }
+ },
+ {
+  "name": "Artisan",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/craftsman.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Patch Job",
+    "stat": "cra",
+    "definition": "<p>Un tour, SD de fabrication − 3 : rend la moitié de sa PA à une armure ou un bouclier brisé, ou la moitié de sa fiabilité à une arme brisée. L’arme rafistolée fait demi-dégâts jusqu’à un passage à la forge.</p><p>Rafistolages répétés : p. 63. Réparation : p. 140.</p><p><em>Livre de base, p. 63.</em></p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "The Forge Master",
+    "skill1": {
+     "skillName": "Extensive Catalogue",
+     "stat": "int",
+     "definition": "<p>Mémoire des schémas pleine : SD 15 pour en retenir un de plus, sans limite. Le SD monte de 1 par tranche de 10 schémas connus.</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Journeyman",
+     "stat": "cra",
+     "definition": "<p>Au début d’une fabrication, contre le SD de l’objet : +1 aux dégâts ou à la PA par tranche de 2 points de marge, 5 au maximum. La Chance n’augmente pas ce bonus.</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Master Crafting",
+     "stat": "cra",
+     "definition": "<p>Permet de fabriquer des objets de qualité maître. Un jet contre le SD de l’objet ajoute aussi, pour toujours, une résistance au choix à une armure, ou à une arme 50 % de saignement ou −2 en Étourdissement.</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Alchemist",
+    "skill1": {
+     "skillName": "Mental Pharmacy",
+     "stat": "int",
+     "definition": "<p>Mémoire des formules pleine : SD 15 pour en retenir une de plus, sans limite. Le SD monte de 1 par tranche de 10 formules connues.</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Double Dose",
+     "stat": "cra",
+     "definition": "<p>Contre le SD de la formule : deux doses pour le prix d’une. Vaut pour tout produit alchimique, bombes et huiles comprises.</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Adaptation",
+     "stat": "cra",
+     "definition": "<p>Avant de préparer une potion de sorceleur, SD de fabrication + 3 : chaque point au-dessus du SD de fabrication baisse de 1 le SD pour éviter l’empoisonnement, 12 au minimum. Un échec laisse la potion telle quelle.</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Improviser",
+    "skill1": {
+     "skillName": "Augmentation",
+     "stat": "cra",
+     "definition": "<p>Trois rounds : améliore une arme ou une armure. +2 au jet avec une forge ; une maladresse abîme l’objet d’autant.</p><p>Arme : fiabilité +2 (SD 14), saignement +25 % (SD 16), précision +1 (SD 18). Armure : PA +2 (SD 14), Discrétion +1 (SD 16), 2 dégâts à qui t’empoigne (SD 18).</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Silver Coating",
+     "stat": "cra",
+     "definition": "<p>Avec une forge et des lingots d’argent selon la taille de l’arme, SD 16 : +1d6 dégâts d’argent par tranche de 3 points de marge, 5d6 au maximum. Un échec brise l’arme.</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Pinpoint",
+     "stat": "cra",
+     "definition": "<p>Un tour d’étude, contre le SD de fabrication : révèle un défaut. Une attaque ciblée à −6 inflige alors à l’objet une ablation d’un nombre de d6 égal à la moitié du niveau.</p><p><em>Livre de base, p. 63.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "vigor": 0,
+   "canUseFoci": false,
+   "professionSkills": [
+    "crafting",
+    "business",
+    "athletics",
+    "endurance",
+    "physique",
+    "streetwise",
+    "finearts",
+    "alchemy",
+    "education",
+    "persuasion"
+   ],
+   "skillChoices": [],
+   "description": "<p>Artisan (Craftsman) — Livre de base, p. 39 et 63.</p><p>Vigueur initiale : 0. Magie de départ : Aucune</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p>"
+  },
+  "effects": [],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Artisan"
+   }
+  }
+ },
+ {
+  "name": "Criminel",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/criminal.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Practiced Paranoia",
+    "stat": "int",
+    "definition": "<p>À 10 m d’un piège ou d’une embuscade, jet immédiat contre le SD du piège, la Discrétion adverse ou un SD du MJ. Même raté, tu sens que quelque chose cloche.</p><p><em>Livre de base, p. 64.</em></p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "The Thief",
+    "skill1": {
+     "skillName": "Case The Area",
+     "stat": "int",
+     "definition": "<p>Une heure de repérage : +2 en Discrétion dans ce secteur pendant autant de jours que le niveau.</p><p>SD : hameau 16, bourg 18, cité 20, capitale 22.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Mental Key",
+     "stat": "int",
+     "definition": "<p>Après un crochetage réussi, contre le même SD : retiens la serrure et rouvre-la ensuite sans jet. Autant de serrures que ton INT, remplaçables.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Go To Ground",
+     "stat": "int",
+     "definition": "<p>Une fois par séance : trouve une planque durable. Le total du jet s’y dépense.</p><p>Distance : une semaine à cheval 3, un jour à cheval 5, un jour à pied 8, sur place 10. Sécurité : serrures 1, cachée 2, cinq pièges 3, deux bandits 5. Confort : vivres 1, trousse de chirurgien 2, forge 3, alchimie 3.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Gang Boss",
+    "skill1": {
+     "skillName": "Weak Spot",
+     "stat": "emp",
+     "definition": "<p>Contre la Tromperie d’une cible consciente : découvre ce ou ceux à qui elle tient le plus. +1 en Intimidation par tranche de 2 points de marge, tant que ce point faible reste vrai.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Marked Man",
+     "stat": "will",
+     "definition": "<p>Contre EMP × 3 : marque la cible. Pour obtenir la moindre aide dans sa localité, elle doit battre ton jet avec Charisme, Persuasion ou Intimidation.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Rally",
+     "stat": "will",
+     "definition": "<p>Une fois par jour, une heure, SD du MJ : recrute 1 bandit par tranche de 2 points de marge, pour autant de jours que le niveau. Sous la moitié de sa santé, un bandit fuit s’il ne fait pas moins que ta VOL sur 1d10.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Assassin",
+    "skill1": {
+     "skillName": "Careful Aim",
+     "stat": "dex",
+     "definition": "<p>Hors combat, un round de visée contre RÉF × 3 : la moitié du niveau en bonus à la prochaine attaque. Bonus divisé par deux si tu es repéré avant de frapper.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Eye Gouge",
+     "stat": "dex",
+     "definition": "<p>Au corps à corps, remplace l’attaque, à −3 : 2d6 dégâts sans modificateur, et la cible est aveuglée pour autant de rounds que le niveau.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Assassin’s Strike",
+     "stat": "dex",
+     "definition": "<p>Lors d’une embuscade, contre la Vigilance de chaque adversaire : reste caché après avoir frappé.</p><p>Corps à corps −3, lumière −5, pénombre +2, obscurité +5, foule dense +3, silencieux −1, au-delà de 20 m +3.</p><p><em>Livre de base, p. 64.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "vigor": 0,
+   "canUseFoci": false,
+   "professionSkills": [
+    "sleight",
+    "picklock",
+    "streetwise",
+    "forgery",
+    "deceit",
+    "stealth",
+    "intimidation",
+    "smallblades",
+    "athletics",
+    "awareness"
+   ],
+   "skillChoices": [],
+   "description": "<p>Criminel (Criminal) — Livre de base, p. 40 et 64.</p><p>Vigueur initiale : 0. Magie de départ : Aucune</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p>"
+  },
+  "effects": [],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Criminel"
+   }
+  }
+ },
+ {
+  "name": "Docteur",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/Doctor.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Healing Hands",
+    "stat": "cra",
+    "definition": "<p>Seule compétence capable de soigner une blessure critique : la gravité fixe le SD et le nombre de réussites à obtenir. Remplace aussi Premiers soins.</p><p><em>Livre de base, p. 65.</em></p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "The Surgeon",
+    "skill1": {
+     "skillName": "Diagnose",
+     "stat": "int",
+     "definition": "<p>SD du MJ, en examinant un blessé ou un monstre : révèle ses blessures critiques et ses points de santé. +2 aux Healing Hands pour ces blessures.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Analysis",
+     "stat": "int",
+     "definition": "<p>Un tour avant l’opération, SD selon la gravité : un tour de chirurgie en moins par tranche de 2 points de marge, 1 au minimum.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Effective Surgery",
+     "stat": "cra",
+     "definition": "<p>Avant les soins, contre le SD de Healing Hands : la blessure, critique ou non, guérit deux fois plus vite.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Herbalist",
+    "skill1": {
+     "skillName": "Healing Tent",
+     "stat": "cra",
+     "definition": "<p>Une heure, SD du MJ : dresse un abri de soins pour autant de jours que le niveau. Dedans, +3 en Healing Hands et Premiers soins, +2 à la récupération.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Improvisation",
+     "stat": "int",
+     "definition": "<p>Un round, contre le SD d’un produit médical : remplace-le par ce que tu as sous la main, pour cette seule blessure. Un échec peut se retenter.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Herbal Remedy",
+     "stat": "cra",
+     "definition": "<p>Un tour : prépare un remède à usage unique, à mâcher ou à brûler dans les 3 jours. Effet d’une heure sauf mention contraire.</p><p>SD 14 : Quebrith + Sol, plus de douleur ; Éther + Caelum, pénombre sans malus mais malus de lumière vive doublés.</p><p>SD 15 : Fulgur + Vermillon, +3 contre l’Intimidation ; Hydragenum + Rebis, +3 en Séduction ; Éther + Vitriol, +3 en Vigilance ; Vermillon + Sol, +3 en RÉF pendant 10 rounds.</p><p>SD 17 : Caelum + Hydragenum, nuit blanche sans malus.</p><p>SD 18 : Vitriol + Rebis, +15 PS ; Vermillon + Quebrith, +15 END ; Fulgur + Sol, coma semblable à la mort.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Anatomist",
+    "skill1": {
+     "skillName": "Bleeding Wound",
+     "stat": "int",
+     "definition": "<p>Après des dégâts à la lame, SD 15 : saignement de 1 point par tranche de 2 points de marge. Seuls des Premiers soins qui égalent ton jet l’arrêtent.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Practical Carnage",
+     "stat": "int",
+     "definition": "<p>Contre COR × 3 : les blessures de la cible, critiques comprises, guérissent deux fois moins vite. Effective Surgery et les objets de soin peuvent compenser.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Crippling Wound",
+     "stat": "int",
+     "definition": "<p>Attaque à −6 contre la défense : −1 en RÉF, COR ou VIT par tranche de 3 points de marge, jusqu’à une Effective Surgery supérieure à ton jet.</p><p><em>Livre de base, p. 65.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "vigor": 0,
+   "canUseFoci": false,
+   "professionSkills": [
+    "resistcoerc",
+    "charisma",
+    "socialetq",
+    "courage",
+    "perception",
+    "wilderness",
+    "business",
+    "deduction",
+    "smallblades",
+    "alchemy"
+   ],
+   "skillChoices": [],
+   "description": "<p>Docteur (Doctor) — Livre de base, p. 41 et 65.</p><p>Vigueur initiale : 0. Magie de départ : Aucune</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p>"
+  },
+  "effects": [],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Docteur"
+   }
+  }
+ },
+ {
+  "name": "Mage",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/mage.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Magical Training",
+    "stat": "int",
+    "definition": "<p>SD du MJ : identifie un phénomène magique, un sort inconnu ou un point de théorie. Sert aussi de Vigilance pour sentir êtres magiques, sorts et maléfices.</p><p><em>Livre de base, p. 66.</em></p>",
+    "level": 0,
+    "isMagical": true
+   },
+   "skillPath1": {
+    "pathName": "The Politician",
+    "skill1": {
+     "skillName": "Scheming",
+     "stat": "int",
+     "definition": "<p>Contre INT × 3 : +3 en Tromperie, Séduction, Intimidation et Persuasion contre cette cible, pendant autant de jours que le niveau.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Grape Vine",
+     "stat": "int",
+     "definition": "<p>Une heure, contre EMP × 3 : des rumeurs retirent à la cible la moitié du niveau en Réputation dans la localité, pendant autant de jours que le niveau.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Assets",
+     "stat": "int",
+     "definition": "<p>Une fois par partie : retrouve un contact utile. Le total du jet s’y dépense.</p><p>Lieu : hameau 3, bourg 4, cité 5, capitale 10. Métier : aubergiste 3, artisan 5, garde 6, mage 8, noble 10. Influence : faible 2, moyenne 3, forte 5. Lien : chantage 3, dette 5, amitié 6, liaison 8, envoûté 10.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Scientist",
+    "skill1": {
+     "skillName": "Reverse Engineer",
+     "stat": "int",
+     "definition": "<p>Une heure d’étude, SD de fabrication + 3 : retrouve la formule d’un produit alchimique. Ta version est plus difficile de 3 points à préparer.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Distillation",
+     "stat": "cra",
+     "definition": "<p>Remplace Alchimie : la dose gagne moitié plus de durée, de dégâts ou de SD de résistance, au choix, arrondi à l’inférieur.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Mutate",
+     "stat": "int",
+     "definition": "<p>Toute ton END et une journée, SD 28 − (COR + VOL du sujet) / 2 : le sujet reçoit le mutagène et sa mutation mineure. Échec : état de mort et mutation majeure.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Arch Mage",
+    "skill1": {
+     "skillName": "In Touch",
+     "stat": "",
+     "definition": "<p>+2 en Vigueur par niveau, 25 au maximum au niveau 10. S’entraîne comme une compétence normale.</p><p>Passif, sans jet.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill2": {
+     "skillName": "Immutable",
+     "stat": "will",
+     "definition": "<p>SD 16 face au dimeritium : garde la moitié de ta Vigueur et la capacité de lancer des sorts, malgré la gêne.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill3": {
+     "skillName": "Expanded Magic",
+     "stat": "will",
+     "definition": "<p>SD 16 avant un sort ou un rituel : canalise-le par deux focaliseurs, qui réduisent chacun son coût en Vigueur.</p><p><em>Livre de base, p. 66.</em></p>",
+     "level": 0,
+     "isMagical": true
+    }
+   },
+   "vigor": 5,
+   "canUseFoci": true,
+   "professionSkills": [
+    "perception",
+    "spellcast",
+    "hexweave",
+    "resistmagic",
+    "staffspear",
+    "education",
+    "ritcraft",
+    "socialetq",
+    "seduction",
+    "grooming"
+   ],
+   "skillChoices": [],
+   "description": "<p>Mage (Mage) — Livre de base, p. 42 et 66.</p><p>Vigueur initiale : 5. Magie de départ : 5 sorts novices, 1 rituel, 1 maléfice.</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p><p>Statut social des mages (p.21) : Nord haï et craint ; Nilfgaard, Skellige, Mahakam toléré ; Dol Blathanna égal. Statut social (p.21) : égal, aucun modificateur ; toléré, −1 en Séduction, Charisme, Persuasion, Commandement ; haï, −2 aux mêmes compétences ; craint, +1 Intimidation et −1 Charisme. S’applique selon les interlocuteurs, pas aux proches ni normalement aux membres de la même race. Les effets sociaux conditionnels sont désactivés par défaut ; activer ceux utiles à la scène, puis les désactiver.</p><p>Restriction du livre de base (p. 37) : humains et elfes seulement.</p>"
+  },
+  "effects": [
+   {
+    "name": "Mage — Toléré (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Mage — Haï (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.emp.seduction.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.persuasion.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.leadership.modifier",
+        "op": "add",
+        "value": "-2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Mage — Craint (contextuel)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer seulement si ce statut s’applique.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.will.intimidation.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       },
+       {
+        "type": "modify",
+        "target": "system.skills.emp.charisma.modifier",
+        "op": "add",
+        "value": "-1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Mage"
+   }
+  }
+ },
+ {
+  "name": "Homme d’armes",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/manatarms.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Tough As Nails",
+    "stat": "body",
+    "definition": "<p>À 0 PS ou moins, SD égal au double des points sous zéro : continue le combat comme au seuil de blessure. Un échec mène à l’état de mort ; chaque nouveau dégât impose un nouveau jet.</p><p><em>Livre de base, p. 67.</em></p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "The Marksman",
+    "skill1": {
+     "skillName": "Extreme Range",
+     "stat": "dex",
+     "definition": "<p>Tir au-delà de la portée de l’arme : annule le malus de distance, pas ceux de visée ou d’environnement.</p><p>SD 12 juste après la portée, 15 à une fois et demie, 18 au double.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Twin Shot",
+     "stat": "dex",
+     "definition": "<p>Arc ou arme de jet, à la place de la compétence d’arme : deux projectiles touchent. Le second frappe toujours une zone au hasard.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Pin Point Aim",
+     "stat": "dex",
+     "definition": "<p>Après un critique à distance, contre DEX × 3 : ajoute le niveau au jet de critique, uniquement pour la zone touchée.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Bounty Hunter",
+    "skill1": {
+     "skillName": "Bloodhound",
+     "stat": "int",
+     "definition": "<p>S’ajoute à Survie pour trouver ou suivre une piste. Piste perdue : un jet au SD du MJ la retrouve aussitôt.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Booby Trap",
+     "stat": "cra",
+     "definition": "<p>Pose un piège de fortune, un seul type à la fois, avec un fil de 2 m de rayon. Le repérer demande une Vigilance égale à ton jet.</p><p>SD : entrave 14, chute 14, aveuglement 16, étourdissement 16, saignement 18, désarmement 18.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Tactical Awareness",
+     "stat": "int",
+     "definition": "<p>À la place du déplacement : +3 en attaque et en défense pendant un round contre chaque ennemi à 10 m dont DEX × 3 est inférieur au jet. Tu devines aussi leur prochaine action.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Reaver",
+    "skill1": {
+     "skillName": "Fury",
+     "stat": "will",
+     "definition": "<p>Contre ta propre EMP × 3 : immunité à la peur, aux sorts d’émotion et au combat verbal, pendant deux fois le niveau en rounds.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Zweihand",
+     "stat": "body",
+     "definition": "<p>10 END, jet à −3 contre la défense : une attaque à dégâts doublés et perforante. Déjà perforante, elle devient perforante améliorée ; déjà améliorée, elle gagne 3d6 dégâts.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Shrug It Off",
+     "stat": "body",
+     "definition": "<p>10 END, autant de fois par séance que ton COR : face à un critique, bats le jet d’attaque pour ne subir que les dégâts normaux.</p><p><em>Livre de base, p. 67.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "vigor": 0,
+   "canUseFoci": false,
+   "professionSkills": [
+    "wilderness",
+    "courage",
+    "physique",
+    "intimidation",
+    "dodge"
+   ],
+   "skillChoices": [
+    {
+     "choose": 5,
+     "options": [
+      "brawling",
+      "melee",
+      "smallblades",
+      "staffspear",
+      "swordsmanship",
+      "archery",
+      "crossbow"
+     ]
+    }
+   ],
+   "description": "<p>Homme d’armes (Man At Arms) — Livre de base, p. 43 et 67.</p><p>Vigueur initiale : 0. Magie de départ : Aucune</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p>"
+  },
+  "effects": [],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Homme d’armes"
+   }
+  }
+ },
+ {
+  "name": "Marchand",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/merchant.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Well Traveled",
+    "stat": "int",
+    "definition": "<p>SD du MJ : rappelle-toi un fait sur un objet, une culture ou une région, appris au fil de tes voyages.</p><p><em>Livre de base, p. 68.</em></p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "The Broker",
+    "skill1": {
+     "skillName": "Options",
+     "stat": "int",
+     "definition": "<p>SD du MJ selon la rareté : trouve un autre vendeur à moitié prix. Sans effet sur les objets expérimentaux, de sorceleur ou reliques.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Hard Bargain",
+     "stat": "emp",
+     "definition": "<p>Contre VOL × 3 : un objet valant 5 couronnes suffit comme pot-de-vin et donne +3 en Persuasion. SD +5 si l’offre est grotesque.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Promise",
+     "stat": "emp",
+     "definition": "<p>Contre EMP × 3 du vendeur : prends l’objet maintenant et paie plus tard, dans un délai d’autant de semaines que le niveau.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Contact",
+    "skill1": {
+     "skillName": "Rookery",
+     "stat": "emp",
+     "definition": "<p>Un informateur des rues par point de marge, 10 au maximum. Chacun donne +1 en Connaissance de la rue, contre 1 couronne par consultation.</p><p>SD : bourgade 14, petite cité 18, capitale 22.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Insider",
+     "stat": "int",
+     "definition": "<p>10 couronnes, contre Résistance à la contrainte : la personne espionne une cible pendant autant de jours que le niveau. Renouvelable en payant de nouveau.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Treasure Map",
+     "stat": "int",
+     "definition": "<p>Une fois par séance, SD du MJ : souviens-toi où trouver une relique ou une ruine prometteuse. L’endroit est lointain ou dangereux et mérite une séance entière.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Havekar",
+    "skill1": {
+     "skillName": "Well Connected",
+     "stat": "will",
+     "definition": "<p>À l’arrivée, une heure : gagne en Réputation locale la moitié de la marge, 1 au minimum, pendant 1d6 semaines.</p><p>SD : bourgade 14, petite cité 18, capitale 22.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Fence",
+     "stat": "int",
+     "definition": "<p>SD du MJ : écoule un objet volé ou douteux au prix du marché, sans questions ni dénonciation.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Warrior’s Debt",
+     "stat": "emp",
+     "definition": "<p>Un combattant endetté te sert pendant autant de jours que le niveau. Le total du jet s’y dépense.</p><p>Attaque et défense 10, 14 ou 16 : coût 4, 8 ou 10. INT 3, 5 ou 9 : coût 2, 5 ou 10. Équipement : table p. 68.</p><p><em>Livre de base, p. 68.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "vigor": 0,
+   "canUseFoci": false,
+   "professionSkills": [
+    "charisma",
+    "smallblades",
+    "education",
+    "streetwise",
+    "business",
+    "persuasion",
+    "perception",
+    "gambling",
+    "resistcoerc"
+   ],
+   "skillChoices": [
+    {
+     "choose": 2,
+     "options": [
+      "commonspeech",
+      "eldersp",
+      "dwarven",
+      "nilfgaardian",
+      "elderspskellige"
+     ]
+    }
+   ],
+   "description": "<p>Marchand (Merchant) — Livre de base, p. 44 et 68.</p><p>Vigueur initiale : 0. Magie de départ : Aucune</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p><p>Note : la liste de la p. 44 comporte 9 compétences fixes et 2 langues au choix ; cette liste est conservée telle quelle.</p>"
+  },
+  "effects": [],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Marchand"
+   }
+  }
+ },
+ {
+  "name": "Prêtre",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/priest.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Initiate of the Gods",
+    "stat": "emp",
+    "definition": "<p>SD du MJ, dans un temple de ta foi : logis, soins et autres services gratuits. Les fidèles aident aussi, avec moins de moyens. Sans effet sur les autres croyances.</p><p><em>Livre de base, p. 69.</em></p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "The Preacher",
+    "skill1": {
+     "skillName": "Divine Power",
+     "stat": "",
+     "definition": "<p>+1 en Vigueur par niveau, 12 au total au niveau 10. Se cumule avec Nature Attunement et s’entraîne comme une compétence normale.</p><p>Passif, sans jet.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill2": {
+     "skillName": "Divine Authority",
+     "stat": "emp",
+     "definition": "<p>S’ajoute à Commandement là où ta religion est pratiquée, pour moitié ailleurs.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Precognition",
+     "stat": "will",
+     "definition": "<p>Quand le MJ le décide, une vision te paralyse 3 rounds. Un jet au SD du MJ aide ensuite à en déchiffrer les symboles.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": true
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Druid",
+    "skill1": {
+     "skillName": "Nature Attunement",
+     "stat": "",
+     "definition": "<p>+1 en Vigueur par niveau, 12 au total au niveau 10. Se cumule avec Divine Power et s’entraîne comme une compétence normale.</p><p>Passif, sans jet.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill2": {
+     "skillName": "Read Nature",
+     "stat": "int",
+     "definition": "<p>En pleine nature, SD du MJ : apprends qui est passé ici et ce qui s’y est fait. Ne permet pas de suivre une piste.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Animal Compact",
+     "stat": "will",
+     "definition": "<p>S’ajoute à Survie avec les animaux. Un round complet et un jet : une bête devient alliée pour autant d’heures que le niveau. Sans effet sur les monstres.</p><p>SD par animal : chien 10, chat 12, oiseau, cheval ou mule 14, chien sauvage 15, serpent, loup ou cheval de guerre 16, bœuf 17.</p><p>SD par ordre : attaquer, arrêter ou se replier 10 ; défendre ou ne pas toucher 14 ; monter, garder, chercher une cible ou rejoindre un lieu connu 15 ; faire le guet 16 ; rapporter un objet 17.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Fanatic",
+    "skill1": {
+     "skillName": "Blood Rituals",
+     "stat": "will",
+     "definition": "<p>Contre le SD du rituel : remplace chaque substance manquante par 5 PS de sang, le tien ou celui d’autrui, versé sur le moment.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill2": {
+     "skillName": "Fervor",
+     "stat": "emp",
+     "definition": "<p>Contre INT × 3 : 1d6 PS temporaires par point de marge, 5 au maximum, pendant deux fois le niveau en rounds. Une fois par jour et par cible.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Word of God",
+     "stat": "emp",
+     "definition": "<p>Contre Résistance à la contrainte : ceux qui échouent deviennent tes apôtres, autant que le niveau au maximum. En combat, profil de bandit par défaut.</p><p>Un ordre étrange demande un nouveau jet, SD du MJ. Au troisième échec ils partent ; sur une maladresse, ils attaquent ou crient à l’hérésie.</p><p><em>Livre de base, p. 69.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "vigor": 2,
+   "canUseFoci": false,
+   "professionSkills": [
+    "ritcraft",
+    "leadership",
+    "courage",
+    "perception",
+    "hexweave",
+    "firstaid",
+    "charisma",
+    "wilderness",
+    "teaching",
+    "spellcast"
+   ],
+   "skillChoices": [],
+   "description": "<p>Prêtre (Priest) — Livre de base, p. 45 et 69.</p><p>Vigueur initiale : 2. Magie de départ : 2 invocations, 2 rituels, 2 maléfices.</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p><p>Restriction du livre de base (p. 37) : humains et elfes seulement.</p>"
+  },
+  "effects": [],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Prêtre"
+   }
+  }
+ },
+ {
+  "name": "Sorceleur",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/witcher.png",
+  "system": {
+   "definingSkill": {
+    "skillName": "Witcher Training",
+    "stat": "int",
+    "definition": "<p>Réduit les malus de terrain difficile ou hostile de la moitié du niveau, 1 au minimum. Remplace aussi Connaissance des monstres.</p><p><em>Livre de base, p. 70.</em></p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "The Spellsword",
+    "skill1": {
+     "skillName": "Meditation",
+     "stat": "",
+     "definition": "<p>Repose autant que le sommeil, en restant attentif à tout ce qui se passe dans un rayon de deux fois le niveau en mètres.</p><p>Passif, sans jet.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Magical Source",
+     "stat": "",
+     "definition": "<p>+1 en Vigueur tous les 2 niveaux, 7 au maximum au niveau 10. S’entraîne comme une compétence normale.</p><p>Passif, sans jet.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill3": {
+     "skillName": "Heliotrope",
+     "stat": "will",
+     "definition": "<p>Visé par un sort, une invocation ou un maléfice : égale ou bats le jet adverse avec Incantation, pour la moitié de la Vigueur dépensée contre toi, et l’effet est annulé.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": true
+    }
+   },
+   "skillPath2": {
+    "pathName": "The Mutant",
+    "skill1": {
+     "skillName": "Iron Stomach",
+     "stat": "",
+     "definition": "<p>+5 % de toxicité supportée tous les 2 niveaux, 150 % au niveau 10. S’entraîne comme une compétence normale.</p><p>Passif, sans jet.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Frenzy",
+     "stat": "",
+     "definition": "<p>Empoisonné : +1d6 dégâts au corps à corps par niveau, mais tu ne cherches plus qu’à fuir ou à tuer l’empoisonneur. S’arrête avec le poison, ou avec Résilience SD 15.</p><p>Passif, sans jet.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Transmutation",
+     "stat": "body",
+     "definition": "<p>SD 18 en buvant une décoction : elle dure moitié moins longtemps, mais ajoute un bonus.</p><p>Arachas : salive, 50 % de poison. Nekker : saut +3 m. Spectre de midi : ignore la lumière. Katakan : 3 PS rendus en blessant. Wyverne : VIT +5. Troll : +1d6 dégâts physiques. Démon : +4 en Charisme, Séduction et Persuasion. Vieille des tombes : +10 END par ennemi tué. Loup-garou : morsure 2d6. Griffon : +4 en Vigilance.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "The Slayer",
+    "skill1": {
+     "skillName": "Parry Arrows",
+     "stat": "dex",
+     "definition": "<p>Pare flèches et projectiles comme des armes de mêlée, mais pas la magie immatérielle. La table des bombes (p. 152) dit où ils retombent ; ceux à zone d’effet explosent après la parade.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Quick Strike",
+     "stat": "ref",
+     "definition": "<p>5 END après ton tour, contre RÉF × 3 : une attaque simple de plus contre cet adversaire, désarmement et croche-pied compris.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Whirl",
+     "stat": "ref",
+     "definition": "<p>5 END par round : le jet sert d’attaque contre tous ceux à portée d’épée. Tu peux seulement esquiver et avancer de 2 m ; toute autre action, ou un coup reçu, y met fin.</p><p><em>Livre de base, p. 70.</em></p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "vigor": 2,
+   "canUseFoci": false,
+   "professionSkills": [
+    "awareness",
+    "deduction",
+    "spellcast",
+    "alchemy",
+    "dodge",
+    "wilderness",
+    "swordsmanship",
+    "athletics",
+    "stealth",
+    "riding"
+   ],
+   "skillChoices": [],
+   "description": "<p>Sorceleur (Witcher) — Livre de base, p. 46 et 70.</p><p>Vigueur initiale : 2. Magie de départ : Les 5 signes de base : Aard, Axii, Igni, Quen, Yrden.</p><p>Équipement de départ : à choisir dans le créateur de personnage.</p><p>Création : répartir 44 points entre les compétences de profession et la compétence signature, au moins 1 point dans chaque compétence du paquet ; plafond initial 6. Les rangs sont laissés à 0 pour la création. Une branche devient accessible au rang 5 de la compétence précédente (p.61).</p><p>Réservé à la race Sorceleur (p. 37).</p>"
+  },
+  "effects": [],
+  "flags": {
+   "deathmarch-livre-base": {
+    "source": "Core 2018",
+    "key": "profession:Sorceleur"
+   }
+  }
+ },
+ {
+  "name": "Halfelin",
+  "type": "race",
+  "img": "systems/witcher-ttrpg-death-march/assets/races/halfling.png",
+  "system": {
+   "qualities": {
+    "box1": {
+     "name": "Agile",
+     "description": "<p>+1 permanent en Athlétisme.</p>"
+    },
+    "box2": {
+     "name": "Peuple agreste",
+     "description": "<p>+2 permanent en Survie, y compris pour apaiser, dresser ou conduire des animaux.</p>"
+    },
+    "box3": {
+     "name": "Résilience magique",
+     "description": "<p>+1 en Résistance à la magie contre les sorts qui influencent l’esprit, même quand le jet est normalement interdit. Les potions de sorceleur et les breuvages magiques ne lui apportent rien.</p>"
+    },
+    "box4": {
+     "name": "",
+     "description": "<p></p>"
+    }
+   },
+   "description": "<p>Race jouable, Seigneurs &amp; Fiefs p. 9. Nord : toléré ; Nilfgaard, Skellige, Dol Blathanna, Mahakam : égal. Ne peut devenir ni Mage ni Prêtre.</p>",
+   "noMagicProfession": true,
+   "potionImmune": true,
+   "blueMutagenImmune": true
+  },
+  "effects": [
+   {
+    "name": "Agile",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.dex.athletics.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Peuple agreste",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": false,
+    "transfer": true,
+    "description": "",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.int.wilderness.modifier",
+        "op": "add",
+        "value": "2",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "Résilience magique (contre les sorts mentaux)",
+    "img": "icons/svg/aura.svg",
+    "type": "base",
+    "disabled": true,
+    "transfer": true,
+    "description": "<p>À activer contre un sort qui influence l’esprit.</p>",
+    "flags": {
+     "witcher-ttrpg-death-march": {
+      "actions": [
+       {
+        "type": "modify",
+        "target": "system.skills.will.resistmagic.modifier",
+        "op": "add",
+        "value": "1",
+        "when": "always",
+        "gate": "always",
+        "condition": "",
+        "fireCap": "",
+        "lasts": "untilEffectEnds"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Noble",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/noble.png",
+  "system": {
+   "description": "<p>Profession, Seigneurs &amp; Fiefs p. 10-11.</p>",
+   "vigor": 0,
+   "canUseFoci": false,
+   "definingSkill": {
+    "skillName": "Prestige",
+    "stat": "",
+    "definition": "<p>Ajoute le niveau de Prestige à la Réputation sur sa terre natale et chez ses alliés, la moitié seulement en pays neutre ou ennemi.</p>",
+    "level": 0,
+    "isMagical": false
+   },
+   "skillPath1": {
+    "pathName": "Oisif",
+    "skill1": {
+     "skillName": "Dilettante",
+     "stat": "",
+     "definition": "<p>Chaque niveau donne 2 points à dépenser pour ouvrir de nouvelles compétences au rang 1.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Esbroufe",
+     "stat": "emp",
+     "definition": "<p>Opposé à Résistance à la contrainte : la cible te croit expert d’un sujet, +3 en Tromperie contre elle à ce propos.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Réception",
+     "stat": "emp",
+     "definition": "<p>Un jour et Réception × 100 couronnes pour une fête : +3 en Charisme, Séduction et Persuasion. Refuser l’invitation demande un jet.</p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "Commandant",
+    "skill1": {
+     "skillName": "Ordres",
+     "stat": "will",
+     "definition": "<p>Une action, contre VOL × 3 : l’allié gagne la moitié de ta valeur d’Ordres (minimum 1) pour la tâche confiée.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Serviteurs",
+     "stat": "",
+     "definition": "<p>Un nombre de serviteurs égal à la moitié du niveau (minimum 1).</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Domaine",
+     "stat": "",
+     "definition": "<p>Un fief, ses terres et ses revenus. Règles complètes : Seigneurs &amp; Fiefs p. 12.</p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath3": {
+    "pathName": "Chevalier",
+    "skill1": {
+     "skillName": "Détermination",
+     "stat": "",
+     "definition": "<p>S’ajoute aux jets de Courage et de Résistance à la contrainte. Une réussite encourage les alliés témoins.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Cavalier",
+     "stat": "emp",
+     "definition": "<p>Une heure et un jet contre VOL × 3 de la monture : la moitié du niveau s’ajoute au contrôle.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Harnois de qualité",
+     "stat": "ref",
+     "definition": "<p>Contre le jet d’attaque : annule un coup critique, au prix de 1d10 d’ablation par niveau de critique.</p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "professionSkills": [
+    "leadership",
+    "deceit",
+    "education",
+    "riding",
+    "socialetq",
+    "persuasion",
+    "perception",
+    "grooming",
+    "awareness"
+   ],
+   "skillChoices": [
+    {
+     "choose": 1,
+     "options": [
+      "brawling",
+      "melee",
+      "smallblades",
+      "staffspear",
+      "swordsmanship",
+      "archery",
+      "crossbow"
+     ]
+    }
+   ]
+  },
+  "effects": []
+ },
+ {
+  "name": "Druide",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/druid.png",
+  "system": {
+   "description": "<p>Profession, A Tome of Chaos p. 67-69.</p>",
+   "vigor": 2,
+   "canUseFoci": true,
+   "definingSkill": {
+    "skillName": "Rite du chêne et du gui",
+    "stat": "int",
+    "definition": "<p>Un jour de cueillette et un jet (SD selon la région) : crée un bâton-focaliseur propre au druide, dont la valeur monte avec le niveau, de 1 à 4.</p>",
+    "level": 0,
+    "isMagical": true
+   },
+   "skillPath1": {
+    "pathName": "Initié",
+    "skill1": {
+     "skillName": "Harmonie naturelle",
+     "stat": "",
+     "definition": "<p>+1 en Vigueur par niveau jusqu’au niveau 9, puis +5 au niveau 10 (16 au total). S’entraîne comme une compétence normale.</p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill2": {
+     "skillName": "Lire la nature",
+     "stat": "int",
+     "definition": "<p>En pleine nature : ce qui est passé ici depuis une semaine, et ce que chacun y a fait.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill3": {
+     "skillName": "Pacte animal",
+     "stat": "will",
+     "definition": "<p>S’ajoute à Survie avec les animaux. Un round complet et un jet : une bête devient alliée pour autant d’heures que le niveau.</p>",
+     "level": 0,
+     "isMagical": false
+    }
+   },
+   "skillPath2": {
+    "pathName": "Sage mystique",
+    "skill1": {
+     "skillName": "Gardien du savoir",
+     "stat": "int",
+     "definition": "<p>Remplace Survie, Connaissance des monstres, Psychologie ou Éducation.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Sang et os",
+     "stat": "will",
+     "definition": "<p>SD 10 + VOL de la cible : elle ajoutera la moitié de ta valeur à un jet avant l’aube. En cas d’échec, plus rien pendant une semaine.</p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill3": {
+     "skillName": "Forme bestiale",
+     "stat": "",
+     "definition": "<p>Prends des traits d’animaux : un nouvel aspect tous les 2 niveaux.</p>",
+     "level": 0,
+     "isMagical": true
+    }
+   },
+   "skillPath3": {
+    "pathName": "Militant",
+    "skill1": {
+     "skillName": "Soigneur de bêtes",
+     "stat": "cra",
+     "definition": "<p>Soigne les blessures critiques des bêtes, comme les Mains guérisseuses du Docteur.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Bosquet sacré",
+     "stat": "will",
+     "definition": "<p>Une heure : protège une zone de 20 m pendant 3 mois. Le résultat du jet se dépense en protections.</p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill3": {
+     "skillName": "Gardien du bosquet",
+     "stat": "will",
+     "definition": "<p>SD 10 + CORPS : une bête double de taille pendant 24 heures. Ta Vigueur baisse de 5 pendant ce temps.</p>",
+     "level": 0,
+     "isMagical": true
+    }
+   },
+   "professionSkills": [
+    "awareness",
+    "endurance",
+    "firstaid",
+    "hexweave",
+    "monster",
+    "persuasion",
+    "ritcraft",
+    "spellcast",
+    "teaching",
+    "wilderness"
+   ],
+   "skillChoices": []
+  },
+  "effects": []
+ },
+ {
+  "name": "Sorcière",
+  "type": "profession",
+  "img": "systems/witcher-ttrpg-death-march/assets/professions/druid.png",
+  "system": {
+   "description": "<p>Création maison non officielle, d’après le PDF « Profession - Sorcière ». Humaine ou elfe. Pas de sorts de maître.</p>",
+   "vigor": 4,
+   "canUseFoci": true,
+   "definingSkill": {
+    "skillName": "Tout a un prix",
+    "stat": "will",
+    "definition": "<p>Scelle un pacte (SD 14, 18 ou 22 selon le prix) et reçoit un gage : +3 en Envoûtement contre son propriétaire, à n’importe quelle distance. Au niveau 4 : Introuvable.</p>",
+    "level": 0,
+    "isMagical": true
+   },
+   "skillPath1": {
+    "pathName": "La Maudisseuse",
+    "skill1": {
+     "skillName": "Sang noir",
+     "stat": "",
+     "definition": "<p>+1 en Vigueur par niveau jusqu’au niveau 9, puis +5 au niveau 10 (18 au total). S’améliore comme une autre compétence.</p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill2": {
+     "skillName": "Treizième Invitée",
+     "stat": "will",
+     "definition": "<p>Après un envoûtement réussi (SD 14, 18 ou 22) : invente sa condition de levée et énonce-la en énigme.</p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill3": {
+     "skillName": "Grande Malédiction",
+     "stat": "will",
+     "definition": "<p>Une fois par séance, 15 END et un round complet, contre Résistance à la magie : compose une malédiction avec le MJ.</p>",
+     "level": 0,
+     "isMagical": true
+    }
+   },
+   "skillPath2": {
+    "pathName": "La Savante",
+    "skill1": {
+     "skillName": "Philtres",
+     "stat": "cra",
+     "definition": "<p>Chaudron, feu et une heure : prépare un philtre de la table Philtres.</p>",
+     "level": 0,
+     "isMagical": false
+    },
+    "skill2": {
+     "skillName": "Déplacer le mal",
+     "stat": "will",
+     "definition": "<p>Une heure d’étude : comprends un mal et sa levée, puis transfère-le pour 10 END.</p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill3": {
+     "skillName": "Philtre lié",
+     "stat": "cra",
+     "definition": "<p>Verse un philtre au feu avec un gage : son propriétaire en subit l’effet à distance.</p>",
+     "level": 0,
+     "isMagical": true
+    }
+   },
+   "skillPath3": {
+    "pathName": "La Dame du Roc",
+    "skill1": {
+     "skillName": "Familier",
+     "stat": "will",
+     "definition": "<p>Une nuit de veille : lie un animal, partage ses sens et ses pensées jusqu’à 1 km.</p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill2": {
+     "skillName": "Chasse à deux",
+     "stat": "will",
+     "definition": "<p>Une fois par round, le familier attaque la cible touchée par ton sort. Pour 5 END, échangez vos places.</p>",
+     "level": 0,
+     "isMagical": true
+    },
+    "skill3": {
+     "skillName": "Maîtresse des lieux",
+     "stat": "will",
+     "definition": "<p>SD 18, du crépuscule à l’aube : fais tien un lieu sauvage de 1 km de rayon, +3 en Vigueur dedans.</p>",
+     "level": 0,
+     "isMagical": true
+    }
+   },
+   "professionSkills": [
+    "alchemy",
+    "staffspear",
+    "education",
+    "hexweave",
+    "spellcast",
+    "intimidation",
+    "perception",
+    "resistmagic",
+    "ritcraft",
+    "wilderness"
+   ],
+   "skillChoices": []
+  },
+  "effects": []
+ }
+]
